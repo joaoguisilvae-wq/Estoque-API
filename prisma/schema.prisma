@@ -12,9 +12,20 @@ datasource db {
   provider = "postgresql"
 }
 
-model Usuario {
-  id        Int      @id @default(autoincrement())
+model Login {
+  id           Int      @id @default(autoincrement())
+  email        String   @unique
+  passwordHash String   @map("password_hash")
+  criadoEm     DateTime @default(now())
+  user         Users?
+}
+
+model Users {
+  id        Int      @id
   nome      String
-  email     String   @unique
+  email     String
+  telefone  String?
+  foto      String?
+  login     Login    @relation(fields: [id], references: [id])
   criadoEm  DateTime @default(now())
 }
